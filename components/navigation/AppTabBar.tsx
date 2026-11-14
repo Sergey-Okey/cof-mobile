@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import CheckSquare from 'lucide-react-native/dist/esm/icons/check-square.mjs';
 import LayoutGrid from 'lucide-react-native/dist/esm/icons/layout-grid.mjs';
@@ -16,7 +16,7 @@ const items: Record<string, { icon: LucideIcon; label: string }> = {
   more: { icon: Settings, label: 'Настройки' },
 };
 
-export function AppTabBar({ state, navigation }: BottomTabBarProps) {
+export function AppTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -28,13 +28,13 @@ export function AppTabBar({ state, navigation }: BottomTabBarProps) {
         const Icon = meta.icon;
 
         const onPress = () => {
-          const event = navigation.emit({
+          const event = emitter.emit({
             type: 'tabPress',
             target: route.key,
             canPreventDefault: true,
           });
           if (!focused && !event.defaultPrevented) {
-            navigation.navigate(route.name);
+            navigateToTab(route.key);
           }
         };
 
