@@ -1,18 +1,20 @@
 {
   "expo": {
-    "name": "cof-mobile",
-    "slug": "cof-mobile",
+    "name": "COF Board",
+    "slug": "cof-board",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "cofmobile",
-    "userInterfaceStyle": "automatic",
+    "scheme": "cofboard",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cofboard.app"
     },
     "android": {
+      "package": "com.cofboard.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#080B10",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -31,7 +33,7 @@
         {
           "image": "./assets/images/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#080B10"
         }
       ]
     ],
