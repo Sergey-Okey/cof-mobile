@@ -4,6 +4,7 @@ import 'react-native-reanimated';
 
 import { colors } from '@/constants/theme';
 import { AuthProvider } from '@/lib/session';
+import { ThemeProvider as AppThemeProvider } from '@/lib/theme';
 import { WorkspaceProvider } from '@/lib/workspace';
 
 export { ErrorBoundary } from 'expo-router';
@@ -31,15 +32,17 @@ export default function RootLayout() {
       <StatusBar style="light" />
       <AuthProvider>
         <WorkspaceProvider>
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: colors.background },
-            }}
-          >
-            <Stack.Screen name="login" />
-            <Stack.Screen name="(tabs)" />
-          </Stack>
+          <AppThemeProvider>
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: colors.background },
+              }}
+            >
+              <Stack.Screen name="login" />
+              <Stack.Screen name="(tabs)" />
+            </Stack>
+          </AppThemeProvider>
         </WorkspaceProvider>
       </AuthProvider>
     </ThemeProvider>

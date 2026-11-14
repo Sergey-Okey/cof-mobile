@@ -1,18 +1,8 @@
 import { ReactNode } from 'react';
-import { StyleSheet, View, ViewStyle } from 'react-native';
+import { ViewStyle } from 'react-native';
 
-import { colors, radius, space } from '@/constants/theme';
+import { GlassCard } from '@/components/ui/GlassCard';
 
 export function Card({ children, style }: { children: ReactNode; style?: ViewStyle }) {
-  return <View style={[styles.card, style]}>{children}</View>;
+  return <GlassCard style={style}>{children}</GlassCard>;
 }
-
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: colors.surface,
-    borderRadius: radius.lg,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.uiBorder,
-    padding: space[4],
-  },
-});
