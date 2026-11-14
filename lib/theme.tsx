@@ -1,5 +1,4 @@
 import { createContext, ReactNode, useContext, useMemo, useState } from 'react';
-import { useColorScheme } from 'react-native';
 
 import { colors, glass, lightColors, lightGlass, lightRanks, ranks } from '@/constants/theme';
 
@@ -18,12 +17,12 @@ type ThemeValue = {
 const ThemeContext = createContext<ThemeValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const systemScheme = useColorScheme();
   // Режим хранится только в памяти: персист выбора — отдельная задача.
   const [mode, setThemeMode] = useState<ThemeMode>('system');
 
-  // Веб по умолчанию тёмный: null от useColorScheme тоже трактуем как dark.
-  const resolved: ResolvedTheme = mode === 'system' ? (systemScheme === 'light' ? 'light' : 'dark') : mode;
+  // Временно фиксируем dark: экраны и хром ещё на статичной тёмной палитре,
+  // светлая тема вернётся в T10 после миграции экранов на useTheme.
+  const resolved = 'dark' as ResolvedTheme;
 
   const value = useMemo<ThemeValue>(() => {
     const light = resolved === 'light';

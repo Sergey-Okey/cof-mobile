@@ -4,7 +4,7 @@ import 'react-native-reanimated';
 
 import { colors } from '@/constants/theme';
 import { AuthProvider } from '@/lib/session';
-import { ThemeProvider as AppThemeProvider } from '@/lib/theme';
+import { ThemeProvider as AppThemeProvider, useTheme } from '@/lib/theme';
 import { WorkspaceProvider } from '@/lib/workspace';
 
 export { ErrorBoundary } from 'expo-router';
@@ -26,13 +26,18 @@ const theme = {
   },
 };
 
+function ThemedStatusBar() {
+  const { resolved } = useTheme();
+  return <StatusBar style={resolved === 'dark' ? 'light' : 'dark'} />;
+}
+
 export default function RootLayout() {
   return (
     <ThemeProvider value={theme}>
-      <StatusBar style="light" />
       <AuthProvider>
         <WorkspaceProvider>
           <AppThemeProvider>
+            <ThemedStatusBar />
             <Stack
               screenOptions={{
                 headerShown: false,
