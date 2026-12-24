@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "cofboard",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.cofboard.app"
@@ -14,7 +14,7 @@
     "android": {
       "package": "com.cofboard.app",
       "adaptiveIcon": {
-        "backgroundColor": "#080B10",
+        "backgroundColor": "#121212",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
@@ -33,7 +33,25 @@
         {
           "image": "./assets/images/splash-icon.png",
           "resizeMode": "contain",
-          "backgroundColor": "#080B10"
+          "backgroundColor": "#121212"
+        }
+      ],
+      "expo-sharing",
+      "expo-notifications",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "COF Board использует выбранные фотографии, чтобы прикреплять их к сообщению Тими.",
+          "cameraPermission": "COF Board использует камеру, чтобы сделать фото для вложения Тими."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "COF Board использует микрофон, чтобы записать вопрос для Тими, когда ты удерживаешь панель.",
+          "recordAudioAndroid": true,
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": false
         }
       ]
     ],

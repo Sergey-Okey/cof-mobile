@@ -1,0 +1,7 @@
+# Stable line endings across Windows, macOS and Linux.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.wav binary
+*.ttf binary

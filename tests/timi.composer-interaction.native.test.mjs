@@ -1,0 +1,58 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { attachmentTileSlots, voiceStageCopy } from '../components/timi/timiComposerInteraction.ts'
+
+const slots = (picker, file = false, photo = false, card = false) => attachmentTileSlots({ picker, file, photo, card })
+test('Grok source square survives file and photo picker commits and an existing attachment is preserved when reopening', () => {
+  const opening = slots(true)
+  assert.deepEqual(opening.map(item => item.key), ['file', 'photo','camera','clipboard','task-picker'])
+  assert.deepEqual(slots(false, true), [{ key: opening[0].key, kind: 'file' }])
+  assert.deepEqual(slots(false, false, true), [{ key: opening[1].key, kind: 'photo' }])
+  const reopened = slots(true, true, false, true)
+  assert.deepEqual(reopened.map(item => item.key), ['file', 'photo','camera','clipboard','task-picker', 'card', 'file-preview'])
+  assert.equal(new Set(reopened.map(item => item.key)).size, reopened.length)
+  assert.deepEqual(slots(false, true, false, true).map(item => item.key), ['card', 'file'])
+  assert.deepEqual(slots(false), [])
+})
+test('voice status copy distinguishes tap from hold and never claims recording while preparing or transcribing', () => {
+  assert.equal(voiceStageCopy('idle', true), null)
+  assert.equal(voiceStageCopy('preparing', true).recording, false)
+  assert.equal(voiceStageCopy('transcribing', true).recording, false)
+  assert.equal(voiceStageCopy('recording', true).recording, true)
+  assert.match(voiceStageCopy('recording', true).detail, /Отпусти/)
+  assert.match(voiceStageCopy('recording', false).detail, /Нажми ещё раз/)
+  assert.match(voiceStageCopy('transcribing', false).detail, /Распознаю/)
+})
+test('one composer strip and one voice stage reuse the existing glass and measured recorder', () => {
+  const read = name => readFileSync(new URL('../components/timi/' + name + '.tsx', import.meta.url), 'utf8')
+  const panel = read('TimiPanel'), strip = read('TimiAttachmentStrip'), wave = read('TimiRecordingWave')
+  assert.equal((panel.match(/<TimiAttachmentStrip\b/g) ?? []).length, 1)
+  assert.equal((panel.match(/<VoiceComposerStage\b/g) ?? []).length, 1)
+  assert.match(strip, /key=\{slot.key\}/)
+  assert.doesNotMatch(strip, /BlurView|LinearGradient|GlassView/)
+  assert.match(panel, /AsyncStorage\.getItem\(key\)/)
+  assert.match(panel, /cof-timi-hold-hint-dev-v1/)
+  assert.match(panel, /voice\.begin\(true\)/)
+  assert.match(panel, /voice\.release\(\)/)
+  assert.match(panel, /voice\.cancel\(\)/)
+  assert.match(panel, /active=\{recording\}/)
+  assert.match(wave, /active \? samples\.get\(\) : \[\]/)
+  assert.match(wave, /duration: active \? 50 : 150/)
+})
+
+test('hold recording uses the bounded composer material, a centered real meter and a fixed action anchor', () => {
+  const panel = readFileSync(new URL('../components/timi/TimiPanel.tsx', import.meta.url), 'utf8')
+  const material = readFileSync(new URL('../components/ui/GlassSurface.tsx', import.meta.url), 'utf8')
+  assert.match(panel, /recordingFocus=\{voicePending\}/)
+  assert.match(material, /recordingFocus \? false : nativeLiquid && clearMaterial/)
+  assert.match(material, /recordingFocus \? \(Platform.OS === 'android' \? 45 : 100\)/)
+  assert.match(panel, /fullVoiceStage: \{ ...StyleSheet.absoluteFill, justifyContent: 'center', alignItems: 'center' \}/)
+  assert.match(panel, /bottom: bottomInsetHeight \+ composerGap, height: SEND_SIZE/)
+  assert.match(panel, /voicePending && <Animated.View pointerEvents="none"/)
+  assert.match(panel, /recordingHidden: \{ opacity: 0.02 \}/)
+  assert.match(panel, /onLongPress: beginVoice, onPressIn: captureVoiceStart/)
+  assert.match(panel, /onTouchEnd: endVoiceTouch/)
+  assert.match(panel, /onTouchCancel: cancelVoiceTouch/)
+  assert.match(panel, /return send\(text, \{ voice: true, voiceClip: clip/)
+})

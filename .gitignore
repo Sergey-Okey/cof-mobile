@@ -39,3 +39,14 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# local development and QA artifacts (may contain personal data)
+*.log
+.qa-native/
+.mimosa/
+.shots*.png
+coverage/
+.env
+.env.*
+!.env.example
+.npmrc

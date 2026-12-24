@@ -29,15 +29,22 @@ export const lightColors = {
   textMuted: '#5c5c5c',
   textInverse: '#f5f5f5',
   accent: '#2b2b2b',
-  success: '#008844',
-  warning: '#b87400',
+  success: '#00703c',
+  warning: '#8a5a00',
   danger: '#cc0000',
 };
 
+// Как в вебе assets/styles/tokens/_radius.scss: 10/14/20/28/36.
+const outerPanelRadius = 40;
 export const radius = {
-  sm: 8,
-  md: 16,
-  lg: 24,
+  xs: 10,
+  sm: 14,
+  md: 20,
+  lg: 28,
+  xl: 36,
+  dock: outerPanelRadius,
+  card: outerPanelRadius,
+  outerPanel: outerPanelRadius,
   agent: 44,
   pill: 999,
 };
@@ -94,18 +101,27 @@ export const lightRanks = {
 };
 
 // Стекло: --glass-surface/--glass-surface-strong/--glass-border/--glass-filter из _colors.scss.
+// Blur for primary chrome and the existing authentication backdrop only. Cards and ordinary controls are opaque.
+export const GLASS_BLUR_PX = 90;
+export const GLASS_NATIVE_BLUR_INTENSITY = 90;
+
 export const glass = {
-  surface: 'rgba(30,30,30,0.42)',
-  surfaceStrong: 'rgba(30,30,30,0.78)',
   border: 'rgba(255,255,255,0.08)',
-  blur: 20,
+  blur: GLASS_BLUR_PX,
+};
+
+// Свечение экранов входа: --color-glow-soft/--color-glow/--color-glow-deep/--color-glow-ink
+// из _colors.scss. Только тёмная тема — в .light-theme аналогов нет.
+export const glow = {
+  soft: '#6f9bff',
+  core: '#0a3dff',
+  deep: '#0a1a6e',
+  ink: '#04060f',
 };
 
 export const lightGlass = {
-  surface: 'rgba(255,255,255,0.90)',
-  surfaceStrong: 'rgba(255,255,255,0.92)',
   border: 'rgba(0,0,0,0.12)',
-  blur: 20,
+  blur: GLASS_BLUR_PX,
 };
 
 // Движение из _motion.scss: длительности в мс, кривые — точки cubic-bezier для Easing.bezier.
